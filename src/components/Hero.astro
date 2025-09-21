@@ -1,0 +1,72 @@
+---
+/* Hero con gradiente animado, CTA y microinteracciones */
+---
+
+<section class="relative overflow-hidden">
+    <!-- gradiente animado de fondo -->
+    <div class="absolute inset-0 -z-10">
+        <div
+            class="h-full w-full bg-gradient-to-r from-blue-600 via-violet-500 to-pink-500 animate-gradient opacity-95 dark:opacity-80"
+        >
+        </div>
+        <!-- sutil overlay para dark -->
+        <div class="absolute inset-0 bg-black/10 dark:bg-black/30"></div>
+    </div>
+
+    <div class="flex justify-between max-w-6xl mx-auto px-6 md:flex-row flex-col items-center">
+        <div class="max-w-6xl mx-auto px-6 py-28 text-center">
+            <h1
+                class="text-4xl md:text-6xl font-extrabold leading-tight text-white drop-shadow-md"
+                data-aos="fade-up"
+            >
+                Impulsamos tu negocio con <span
+                    class="underline decoration-yellow-300/80"
+                    >soluciones web</span
+                > y <span class="underline decoration-yellow-300/80"
+                    >móviles</span
+                >.
+            </h1>
+            <p
+                class="mt-6 text-lg text-white/90 max-w-2xl mx-auto"
+                data-aos="fade-up"
+                data-aos-delay="150"
+            >
+                Diseñamos y desarrollamos experiencias digitales accesibles,
+                escalables y con foco en conversión. Aplicamos lo último en
+                rendimiento, accesibilidad y diseño.
+            </p>
+
+            <div
+                class="mt-10 flex items-center justify-center gap-4"
+                data-aos="zoom-in"
+                data-aos-delay="300"
+            >
+                <a href="#contacto" class="btn-accent bg-blue-600 text-white">
+                    <span class="stripe bg-violet-500/80"></span>
+                    <span class="relative z-10">Agenda una demo</span>
+                </a>
+                <a
+                    href="#portafolio"
+                    class="px-5 py-3 rounded-lg bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100 shadow hover:scale-105 transition scroll-link"
+                    >Ver portafolio</a
+                >
+            </div>
+        </div>
+
+        <div
+            class="mt-14 flex justify-center"
+            data-aos="fade-up"
+            data-aos-delay="450"
+        >
+            <div
+                
+            >
+                <img
+                    src="/src/assets/images/mockup.webp"
+                    alt="Mockup de app"
+                    class="w-full h-auto block"
+                />
+            </div>
+        </div>
+    </div>
+</section>

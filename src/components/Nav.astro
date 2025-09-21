@@ -1,0 +1,118 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header
+    class="bg-white dark:bg-gray-900/70 backdrop-blur-sm sticky top-0 z-40 border-b border-gray-100 dark:border-gray-800"
+>
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a class="flex items-center gap-3" href="/">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <rect width="24" height="24" rx="6" fill="url(#g)"></rect>
+                <defs>
+                    <linearGradient id="g" x1="0" x2="1">
+                        <stop offset="0" stop-color="#2563eb"></stop>
+                        <stop offset="1" stop-color="#8b5cf6"></stop>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span
+                class="font-semibold text-lg text-gray-900 dark:text-gray-100"
+            >
+                Aaora Solutions
+            </span>
+        </a>
+
+        <!-- Desktop links -->
+        <nav
+            class="hidden md:flex items-center gap-6 text-gray-700 dark:text-gray-300"
+        >
+            <a href="#servicios" class="hover:underline scroll-link"
+                >Servicios</a
+            >
+            <a href="#portafolio" class="hover:underline scroll-link"
+                >Portafolio</a
+            >
+            <a href="#contacto" class="hover:underline scroll-link">Contacto</a>
+
+        </nav>
+        
+        <ThemeToggle />
+        <!-- Mobile menu button -->
+        <div class="md:hidden">
+            <button
+                id="nav-toggle"
+                aria-label="Abrir menú"
+                class="p-2 rounded-md bg-gray-100 dark:bg-gray-800"
+            >
+                <svg
+                    class="w-6 h-6 text-gray-800 dark:text-gray-100"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                >
+                    <path
+                        d="M4 7h16M4 12h16M4 17h16"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile menu (hidden by default) -->
+    <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-gray-100 dark:border-gray-800"
+    >
+        <div class="px-6 py-4 flex flex-col gap-3">
+            <a href="#servicios" class="py-2 scroll-link">Servicios</a>
+            <a href="#portafolio" class="py-2 scroll-link">Portafolio</a>
+            <a href="#contacto" class="py-2 scroll-link">Contacto</a>
+            <a href="mailto:contacto@aaorasolutions.com" class="py-2"
+                >Escríbenos</a
+            >
+        </div>
+    </div>
+
+    <script is:inline>
+        // Toggle mobile menu
+        (function () {
+            const btn = document.getElementById("nav-toggle");
+            const menu = document.getElementById("mobile-menu");
+            if (!btn || !menu) return;
+            btn.addEventListener("click", () =>
+                menu.classList.toggle("hidden"),
+            );
+        })();
+
+        // Smooth scroll para todos los links internos
+        (function () {
+            const links = document.querySelectorAll("a.scroll-link");
+            const navbarHeight = document.querySelector("header").offsetHeight;
+
+            links.forEach((link) => {
+                link.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(
+                        link.getAttribute("href"),
+                    );
+                    if (target) {
+                        const top =
+                            target.getBoundingClientRect().top +
+                            window.pageYOffset -
+                            navbarHeight;
+                        window.scrollTo({ top, behavior: "smooth" });
+
+                        // Cerrar menú móvil si está abierto
+                        const menu = document.getElementById("mobile-menu");
+                        if (menu && !menu.classList.contains("hidden")) {
+                            menu.classList.add("hidden");
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+</header>

@@ -1,0 +1,148 @@
+---
+const services = [
+    {
+        title: "Proyecto Web Corporativo",
+        desc: "Apps modernas (Astro, Angular, React/Vite, Node) orientadas a rendimiento y SEO.",
+        icon: "web",
+        img: "/src/assets/images/web.webp",
+    },
+    {
+        title: "App Móvil E-commerce",
+        desc: "Apps nativas y multiplataforma con Flutter y prácticas CI/CD",
+        icon: "mobile",
+        img: "/src/assets/images/mobile.webp",
+    },
+    {
+        title: "Dashboard Analytics",
+        desc: "Visualización de datos en tiempo real.",
+        icon: "chart",
+        img: "/src/assets/images/analytics.webp",
+    },
+    {
+        title: "Rediseño UI/UX",
+        desc: "Prototipos, tests de usabilidad y diseño accesible.",
+        icon: "design",
+        img: "/src/assets/images/ux.webp",
+    },
+    {
+        title: "Integración IA",
+        desc: "IA y machine learning para personalización y análisis de datos.",
+        icon: "ai",
+        img: "/src/assets/images/ia.webp",
+    },
+    {
+        title: "Automatización DevOps",
+        desc: "CI/CD, testing y despliegue seguro.",
+        icon: "devops",
+        img: "/src/assets/images/devops.webp",
+    },
+];
+---
+
+<section id="servicios" class="py-20 bg-gray-100 dark:bg-gray-950">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-6" data-aos="fade-up">Nuestros servicios</h2>
+        <p
+            class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-10"
+            data-aos="fade-up"
+            data-aos-delay="120"
+        >
+            Entregamos productos completos: desde estrategia y diseño hasta desarrollo, testing y despliegue, asegurando soluciones robustas y escalables.
+        </p>
+
+        <!-- Grid tipo Obento -->
+        <div
+            class="grid grid-cols-1 md:grid-cols-6 gap-6 auto-rows-fr md:grid-flow-dense"
+        >
+            {
+                services.map((s, i) => {
+                    let colSpan = "col-span-2";
+                    let rowSpan = "row-span-1";
+
+                    switch (i) {
+                        case 0:
+                            colSpan = "col-span-3";
+                            rowSpan = "row-span-3";
+                            break;
+                        case 1:
+                            colSpan = "col-span-3";
+                            rowSpan = "row-span-1";
+                            break;
+                        case 2:
+                            colSpan = "col-span-3";
+                            rowSpan = "row-span-2";
+                            break;
+                        case 3:
+                            colSpan = "col-span-2";
+                            rowSpan = "row-span-2";
+                            break;
+                        case 4:
+                            colSpan = "col-span-4";
+                            rowSpan = "row-span-2";
+                            break;
+                        case 5:
+                            colSpan = "col-span-6";
+                            rowSpan = "row-span-1";
+                            break;
+                    }
+
+                    // SVG dinámico
+                    let iconSvg = "";
+                    switch (s.icon) {
+                        case "web":
+                            iconSvg = `<path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+                            break;
+                        case "mobile":
+                            iconSvg = `<rect x="7" y="2" width="10" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>`;
+                            break;
+                        case "chart":
+                            iconSvg = `<path d="M4 14h4v6H4v-6zm6-6h4v12h-4V8zm6 4h4v8h-4v-8z" fill="currentColor"/>`;
+                            break;
+                        case "design":
+                            iconSvg = `<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.5"/>`;
+                            break;
+                        case "ai":
+                            iconSvg = `<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4v10m-4-4h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`;
+                            break;
+                        case "devops":
+                            iconSvg = `<path d="M12 2v4M2 12h4M20 12h-4M12 20v-4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M16.24 7.76l2.83-2.83M4.93 19.07l2.83-2.83" stroke="currentColor" stroke-width="1.5"/>`;
+                            break;
+                        default:
+                            iconSvg = `<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>`;
+                    }
+
+                    return (
+                        <article
+                            class={`relative overflow-hidden rounded-2xl shadow hover:shadow-xl transition transform hover:-translate-y-1 ${colSpan} ${rowSpan} bg-white dark:bg-gray-900`}
+                            data-aos="fade-up"
+                            data-aos-delay={i * 120}
+                        >
+                            {/* Imagen de fondo */}
+                            <img
+                                src={s.img}
+                                alt={s.title}
+                                class="absolute inset-0 w-full h-full object-cover rounded-2xl opacity-40 dark:opacity-60"
+                            />
+                            <div class="relative z-10 p-6 flex flex-col items-center justify-center h-full">
+                                <div class="flex items-center justify-center w-12 h-12 rounded-md bg-blue-50 dark:bg-blue-900/30 mb-4">
+                                    <svg
+                                        class="w-6 h-6 text-blue-600 dark:text-blue-300"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        set:html={iconSvg}
+                                    />
+                                </div>
+                                <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                                    {s.title}
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    {s.desc}
+                                </p>
+                            </div>
+                        </article>
+                    );
+                })
+            }
+        </div>
+    </div>
+</section>
